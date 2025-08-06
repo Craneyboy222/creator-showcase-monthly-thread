@@ -1,0 +1,49 @@
+CREATE TABLE Users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    passwordHash VARCHAR(255) NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Threads (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    isPinned BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE Posts (
+    id SERIAL PRIMARY KEY,
+    userId INTEGER REFERENCES Users(id),
+    threadId INTEGER REFERENCES Threads(id),
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Comments (
+    id SERIAL PRIMARY KEY,
+    postId INTEGER REFERENCES Posts(id),
+    userId INTEGER REFERENCES Users(id),
+    content TEXT NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Votes (
+    id SERIAL PRIMARY KEY,
+    userId INTEGER REFERENCES Users(id),
+    postId INTEGER REFERENCES Posts(id),
+    commentId INTEGER REFERENCES Comments(id),
+    type SMALLINT NOT NULL CHECK (type IN (1, -1))
+);
+
+CREATE TABLE Reports (
+    id SERIAL PRIMARY KEY,
+    userId INTEGER REFERENCES Users(id),
+    postId INTEGER,
+    commentId INTEGER,
+    reason TEXT NOT NULL,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CHECK (postId IS NOT NULL OR commentId IS NOT NULL)
+);

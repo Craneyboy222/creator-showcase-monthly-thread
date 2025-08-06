@@ -1,0 +1,10 @@
+export const APP_NAME = 'EnterpriseForum';
+export const APP_VERSION = '1.0.0';
+export const THREAD_LIMIT_PER_MONTH = 10;
+export const DEFAULT_POST_LIMIT = 20;
+export const COMMENT_LIMIT = 50;
+export const VOTE_TYPES = ['upvote', 'downvote'];
+export const REPORT_REASONS = ['spam', 'abuse', 'other'];
+export const NOTIFICATION_TYPES = ['new_comment', 'new_feedback'];
+export const SEARCH_RESULTS_LIMIT = 100;
+export const MAX_PROFILE_HISTORY = 1000;

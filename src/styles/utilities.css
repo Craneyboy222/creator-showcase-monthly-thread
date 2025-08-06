@@ -1,0 +1,42 @@
+/* Utility styles */
+.shadow-hover:hover {
+  @apply shadow-lg;
+}
+
+.text-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.w-full {
+  @apply w-full;
+}
+
+.text-center {
+  @apply text-center;
+}
+
+.mt-1 {
+  @apply mt-1;
+}
+
+.mt-2 {
+  @apply mt-2;
+}
+
+.mt-4 {
+  @apply mt-4;
+}
+
+.mb-4 {
+  @apply mb-4;
+}
+
+.p-4 {
+  @apply p-4;
+}

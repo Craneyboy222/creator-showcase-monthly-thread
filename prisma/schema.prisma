@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  username      String   @unique
+  email         String   @unique
+  passwordHash  String
+  createdAt     DateTime @default(now())
+  posts         Post[]
+  comments      Comment[]
+  votes         Vote[]
+  reports       Report[]
+}
+
+model Thread {
+  id        Int      @id @default(autoincrement())
+  title     String
+  createdAt DateTime @default(now())
+  isPinned  Boolean  @default(false)
+  posts     Post[]
+}
+
+model Post {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  threadId    Int
+  title       String
+  description String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id])
+  thread      Thread   @relation(fields: [threadId], references: [id])
+  comments    Comment[]
+  votes       Vote[]
+  reports     Report[]
+
+  @@index([userId])
+  @@index([threadId])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  content   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  post      Post     @relation(fields: [postId], references: [id])
+  votes     Vote[]
+  reports   Report[]
+
+  @@index([postId])
+  @@index([userId])
+}
+
+model Vote {
+  id        Int    @id @default(autoincrement())
+  userId    Int
+  postId    Int?
+  commentId Int?
+  type      String
+  user      User   @relation(fields: [userId], references: [id])
+  post      Post?  @relation(fields: [postId], references: [id])
+  comment   Comment? @relation(fields: [commentId], references: [id])
+
+  @@index([userId])
+  @@index([postId])
+  @@index([commentId])
+}
+
+model Report {
+  id        Int    @id @default(autoincrement())
+  userId    Int
+  postId    Int?
+  commentId Int?
+  reason    String
+  createdAt DateTime @default(now())
+  user      User   @relation(fields: [userId], references: [id])
+  post      Post?  @relation(fields: [postId], references: [id])
+  comment   Comment? @relation(fields: [commentId], references: [id])
+
+  @@index([userId])
+  @@index([postId])
+  @@index([commentId])
+}
